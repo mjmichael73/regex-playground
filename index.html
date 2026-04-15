@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Playground - Multi-Language Regex Tester</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Regex Playground</h1>
+            <p class="subtitle">Test regex patterns across different programming languages</p>
+        </header>
+
+        <!-- Engine Selector -->
+        <div class="engine-selector">
+            <h3>Select Regex Engines:</h3>
+            <div class="engine-options">
+                <label class="engine-checkbox">
+                    <input type="checkbox" value="javascript" checked>
+                    <span class="engine-label">
+                        <span class="engine-icon">🟨</span>
+                        JavaScript
+                    </span>
+                </label>
+                <label class="engine-checkbox">
+                    <input type="checkbox" value="python" checked>
+                    <span class="engine-label">
+                        <span class="engine-icon">🐍</span>
+                        Python (re)
+                    </span>
+                </label>
+                <label class="engine-checkbox">
+                    <input type="checkbox" value="go">
+                    <span class="engine-label">
+                        <span class="engine-icon">🐹</span>
+                        Go (regexp)
+                    </span>
+                </label>
+                <label class="engine-checkbox">
+                    <input type="checkbox" value="rust">
+                    <span class="engine-label">
+                        <span class="engine-icon">🦀</span>
+                        Rust (regex)
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Pattern Input Section -->
+        <div class="pattern-section">
+            <div class="section-header">
+                <h3>Regular Expression Pattern</h3>
+                <div class="pattern-actions">
+                    <button id="testBtn" class="btn btn-primary">
+                        <span>🔍</span> Test Pattern
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <span>🗑️</span> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="pattern-input-container">
+                <div class="pattern-input-wrapper">
+                    <span class="pattern-delimiter">/</span>
+                    <input 
+                        type="text" 
+                        id="patternInput" 
+                        class="pattern-input"
+                        placeholder="Enter your regex pattern..."
+                        value="(\w+)@(\w+\.\w+)"
+                    >
+                    <span class="pattern-delimiter">/</span>
+                    <input 
+                        type="text" 
+                        id="flagsInput" 
+                        class="flags-input"
+                        placeholder="flags"
+                        value="g"
+                        maxlength="10"
+                    >
+                </div>
+                
+                <div class="flags-helper">
+                    <span class="flag-hint" data-flag="g" title="Global search">g</span>
+                    <span class="flag-hint" data-flag="i" title="Case-insensitive">i</span>
+                    <span class="flag-hint" data-flag="m" title="Multiline">m</span>
+                    <span class="flag-hint" data-flag="s" title="Dot matches newline">s</span>
+                    <span class="flag-hint" data-flag="u" title="Unicode">u</span>
+                    <span class="flag-hint" data-flag="x" title="Extended (verbose)">x</span>
+                </div>
+            </div>
+
+            <div class="pattern-info" id="patternInfo"></div>
+        </div>
+
+        <!-- Test String Section -->
+        <div class="test-section">
+            <div class="section-header">
+                <h3>Test String</h3>
+                <button id="loadSampleBtn" class="btn btn-sm">
+                    <span>📝</span> Load Sample
+                </button>
+            </div>
+            <textarea 
+                id="testInput" 
+                class="test-input"
+                placeholder="Enter text to test against the pattern..."
+                rows="8"
+            >Contact us at support@example.com or sales@company.org
+You can also reach admin@test.co.uk for assistance.
+Phone: +1-555-0123 or +44-20-7123-4567</textarea>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <h3>Results by Engine</h3>
+            <div id="resultsContainer" class="results-container">
+                <!-- Results will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Feature Comparison -->
+        <div class="comparison-section">
+            <div class="section-header">
+                <h3>
+                    <span>📊</span> Feature Comparison
+                </h3>
+                <button id="toggleComparison" class="btn btn-sm">
+                    Show Details
+                </button>
+            </div>
+            <div id="comparisonTable" class="comparison-table" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>JavaScript</th>
+                            <th>Python</th>
+                            <th>Go</th>
+                            <th>Rust</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lookahead (?=...)</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="not-supported">✗</td>
+                            <td class="supported">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Lookbehind (?&lt;=...)</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="not-supported">✗</td>
+                            <td class="supported">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Backreferences (\1)</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="not-supported">✗</td>
+                            <td class="not-supported">✗</td>
+                        </tr>
+                        <tr>
+                            <td>Named Groups (?P&lt;name&gt;...)</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Unicode Support</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Atomic Groups (?&gt;...)</td>
+                            <td class="not-supported">✗</td>
+                            <td class="supported">✓</td>
+                            <td class="not-supported">✗</td>
+                            <td class="not-supported">✗</td>
+                        </tr>
+                        <tr>
+                            <td>Conditional (?(condition)yes|no)</td>
+                            <td class="not-supported">✗</td>
+                            <td class="supported">✓</td>
+                            <td class="not-supported">✗</td>
+                            <td class="not-supported">✗</td>
+                        </tr>
+                        <tr>
+                            <td>Verbose Mode (?x)</td>
+                            <td class="not-supported">✗</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                            <td class="supported">✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="reference-section">
+            <h3>
+                <span>📚</span> Quick Reference & Examples
+            </h3>
+            <div class="reference-tabs">
+                <button class="ref-tab active" data-tab="common">Common Patterns</button>
+                <button class="ref-tab" data-tab="syntax">Syntax Guide</button>
+                <button class="ref-tab" data-tab="examples">Examples</button>
+            </div>
+
+            <div class="reference-content">
+                <!-- Common Patterns -->
+                <div id="common" class="ref-panel active">
+                    <div class="patterns-grid">
+                        <div class="pattern-card" data-pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" data-test="test@example.com, user@domain.co.uk">
+                            <div class="pattern-title">Email Address</div>
+                            <code>[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^(?:(?:\+|00)?\d{1,3}[-.\s]?)?\(?\d{1,4}\)?[-.\s]?\d{1,4}[-.\s]?\d{1,9}$" data-test="+1-555-0123, (555) 123-4567">
+                            <div class="pattern-title">Phone Number</div>
+                            <code>^(?:(?:\+|00)?\d{1,3}...)</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^https?://[^\s/$.?#].[^\s]*$" data-test="https://example.com, http://test.org/path">
+                            <div class="pattern-title">URL</div>
+                            <code>^https?://[^\s/$.?#].[^\s]*$</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" data-test="Password123!, Secure@Pass1">
+                            <div class="pattern-title">Strong Password</div>
+                            <code>^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)...</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^#?([a-f0-9]{6}|[a-f0-9]{3})$" data-test="#ff5733, #f57, abc123">
+                            <div class="pattern-title">Hex Color</div>
+                            <code>^#?([a-f0-9]{6}|[a-f0-9]{3})$</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$" data-test="192.168.1.1, 10.0.0.1">
+                            <div class="pattern-title">IPv4 Address</div>
+                            <code>^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^(?!.*\s{2})(?!^\s)(?!\s$)[a-zA-Z\s]{2,50}$" data-test="John Doe, Jane Smith">
+                            <div class="pattern-title">Full Name</div>
+                            <code>^(?!.*\s{2})(?!^\s)(?!\s$)[a-zA-Z\s]{2,50}$</code>
+                        </div>
+                        <div class="pattern-card" data-pattern="^\d{4}-\d{2}-\d{2}$" data-test="2024-01-15, 2023-12-31">
+                            <div class="pattern-title">Date (YYYY-MM-DD)</div>
+                            <code>^\d{4}-\d{2}-\d{2}$</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Syntax Guide -->
+                <div id="syntax" class="ref-panel">
+                    <div class="syntax-grid">
+                        <div class="syntax-group">
+                            <h4>Character Classes</h4>
+                            <table class="syntax-table">
+                                <tr><td><code>.</code></td><td>Any character except newline</td></tr>
+                                <tr><td><code>\d</code></td><td>Digit [0-9]</td></tr>
+                                <tr><td><code>\D</code></td><td>Not a digit</td></tr>
+                                <tr><td><code>\w</code></td><td>Word character [a-zA-Z0-9_]</td></tr>
+                                <tr><td><code>\W</code></td><td>Not a word character</td></tr>
+                                <tr><td><code>\s</code></td><td>Whitespace [ \t\n\r\f\v]</td></tr>
+                                <tr><td><code>\S</code></td><td>Not whitespace</td></tr>
+                            </table>
+                        </div>
+                        <div class="syntax-group">
+                            <h4>Quantifiers</h4>
+                            <table class="syntax-table">
+                                <tr><td><code>*</code></td><td>0 or more</td></tr>
+                                <tr><td><code>+</code></td><td>1 or more</td></tr>
+                                <tr><td><code>?</code></td><td>0 or 1</td></tr>
+                                <tr><td><code>{n}</code></td><td>Exactly n times</td></tr>
+                                <tr><td><code>{n,}</code></td><td>n or more times</td></tr>
+                                <tr><td><code>{n,m}</code></td><td>Between n and m times</td></tr>
+                            </table>
+                        </div>
+                        <div class="syntax-group">
+                            <h4>Anchors</h4>
+                            <table class="syntax-table">
+                                <tr><td><code>^</code></td><td>Start of string/line</td></tr>
+                                <tr><td><code>$</code></td><td>End of string/line</td></tr>
+                                <tr><td><code>\b</code></td><td>Word boundary</td></tr>
+                                <tr><td><code>\B</code></td><td>Not word boundary</td></tr>
+                            </table>
+                        </div>
+                        <div class="syntax-group">
+                            <h4>Groups</h4>
+                            <table class="syntax-table">
+                                <tr><td><code>(...)</code></td><td>Capturing group</td></tr>
+                                <tr><td><code>(?:...)</code></td><td>Non-capturing group</td></tr>
+                                <tr><td><code>(?&lt;name&gt;...)</code></td><td>Named group</td></tr>
+                                <tr><td><code>(?=...)</code></td><td>Positive lookahead</td></tr>
+                                <tr><td><code>(?!...)</code></td><td>Negative lookahead</td></tr>
+                                <tr><td><code>(?&lt;=...)</code></td><td>Positive lookbehind</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Examples -->
+                <div id="examples" class="ref-panel">
+                    <div class="examples-list">
+                        <div class="example-item">
+                            <h4>Extract Domain from Email</h4>
+                            <div class="example-details">
+                                <div><strong>Pattern:</strong> <code>@(\w+\.\w+)</code></div>
+                                <div><strong>Test:</strong> user@example.com → example.com</div>
+                                <button class="btn btn-xs try-example" data-pattern="@(\w+\.\w+)" data-test="user@example.com, admin@test.org">Try It</button>
+                            </div>
+                        </div>
+                        <div class="example-item">
+                            <h4>Validate Strong Password</h4>
+                            <div class="example-details">
+                                <div><strong>Pattern:</strong> <code>^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$</code></div>
+                                <div><strong>Test:</strong> Must have uppercase, lowercase, digit, 8+ chars</div>
+                                <button class="btn btn-xs try-example" data-pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$" data-test="Password123\npassword\nPASS123\nPass12">Try It</button>
+                            </div>
+                        </div>
+                        <div class="example-item">
+                            <h4>Extract Hashtags</h4>
+                            <div class="example-details">
+                                <div><strong>Pattern:</strong> <code>#(\w+)</code></div>
+                                <div><strong>Test:</strong> #regex #coding #javascript</div>
+                                <button class="btn btn-xs try-example" data-pattern="#(\w+)" data-test="Love #regex and #coding! #javascript #python" data-flags="g">Try It</button>
+                            </div>
+                        </div>
+                        <div class="example-item">
+                            <h4>Remove Extra Whitespace</h4>
+                            <div class="example-details">
+                                <div><strong>Pattern:</strong> <code>\s+</code></div>
+                                <div><strong>Replace with:</strong> Single space</div>
+                                <button class="btn btn-xs try-example" data-pattern="\s+" data-test="Too   many    spaces" data-flags="g">Try It</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for regex enthusiasts • <a href="https://github.com/yourusername/regex-playground" target="_blank">View on GitHub</a></p>
+            <p class="footer-note">All testing happens in your browser - patterns are never sent to a server</p>
+        </footer>
+    </div>
+
+    <script src="js/engines.js"></script>
+    <script src="js/patterns.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
